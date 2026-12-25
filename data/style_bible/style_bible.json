@@ -1,21 +1,30 @@
 {
-  "name": "CP2077 Tarot Style Bible v2 (print + brush)",
+  "name": "CP2077 Tarot Style Bible v3",
+  "review_atlas": "data/style_bible/atlas.jpg",
+  "art_direction": [
+    "Use the atlas for visual comparison by the prompter and critic only. Never pass it to the model.",
+    "Start with a visual metaphor. Let anatomy, urban machinery or architecture carry the meaning of the arcana.",
+    "Choose one dominant silhouette or fracture across the vertical field. Make the gesture readable in a thumbnail.",
+    "Join the figure to its environment through a continuous shadow, broken cables, architecture or exposed mechanics.",
+    "Express identity through shape, gesture and light. A visible face is optional."
+  ],
   "core_rendering": [
     "matte ink/gouache look (no glossy materials)",
     "flat posterized shapes, 2-3 tones per object max",
-    "thick black brush outlines + messy dry-brush fills",
-    "visible paper grain, paint splatter, smudges, worn edges",
+    "irregular black ink masses and interrupted contours, with fine mechanical detail concentrated near the focal point",
+    "chipped ink, dry brush and worn edges where color meets shadow",
     "slight color misregistration (screenprint feel)"
   ],
   "composition_rules": [
     "full-bleed illustration with thick black margin/negative space (no ornate HUD frame)",
-    "one dominant silhouette, background is abstract blocks/brush strokes (not detailed cityscape)",
-    "high contrast: big dark masses + 1-2 bright accents",
+    "the background may be an empty field of ink or dense city linework that extends the main shape",
+    "a large connected black mass, one strong contrast at the focal point, a smaller counterpoint",
     "symbolism readable at thumbnail size"
   ],
   "palette_rules": [
     "per-card limited palette: black + 2-4 inks + 1 accent",
-    "avoid full-spectrum neon; use muted neon as paint, not as light sources",
+    "use saturated pigments in flat areas against black, or earthy inks with one sharp color accent",
+    "choose inks for the image, vary hue and contrast within each suit",
     "avoid smooth gradients; if transition needed -> hard edge or rough brush"
   ],
   "glitch_rules": [

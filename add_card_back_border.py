@@ -2,6 +2,10 @@
 """
 add_card_back_border.py — добавляет симметричные рамки и bleed к рубашке карты.
 
+Для готовой колоды «Дозор» используй uv run scripts/print_deck.py.
+Он вызывает framed_legacy_back и добавляет вылет один раз после подгонки полей.
+Ниже приведены параметры старого самостоятельного запуска.
+
 Две узкие колонки (левая + правая), идентичные по стилю колоды.
 Левая колонка содержит пасхалки:
   - надпись «AdamCage cyberpunk2077-ai-tarot» вертикально, приглушённо
@@ -254,7 +258,72 @@ def add_back_border(img: Image.Image) -> Image.Image:
     return canvas
 
 
-# ─── Запуск ───────────────────────────────────────────────────────────────────
+# ─── Печатный выпуск «Дозор» ──────────────────────────────────────────────────
+
+def framed_legacy_back(path: Path) -> Image.Image:
+    """Remount the old printed artwork once, without resampling or a second bleed."""
+    with Image.open(path) as old:
+        if old.size != (1189, 2012) or old.mode != "RGB":
+            raise ValueError(f"Expected the original RGB printed back, got {old.size}")
+        # 33,32 bleed + 81,14 from the original frame. These 960 x 1920
+        # pixels include four tiny corner marks, which we keep intact.
+        art = old.crop((114, 46, 1074, 1966))
+    w, h = 1163, 2028
+    face = Image.new("RGB", (w, h), "black")
+    x, y = (w - art.width) // 2, (h - art.height) // 2
+    face.paste(art, (x, y))
+    draw = ImageDraw.Draw(face)
+    for col, right in ((0, False), (w - 81, True)):
+        _draw_sidebar(
+            face,
+            draw,
+            col_x=col,
+            col_w=81,
+            total_h=h,
+            border=3,
+            flip=right,
+            with_text=False,
+        )
+        # Small copper contact pads echo the circuit already on the card.
+        for i, size in enumerate((42, 42, 30, 18)):
+            top = 65 + 10 * i
+            for start in (top, h - 4 - top):
+                _rect(
+                    draw,
+                    col + 18,
+                    start,
+                    col + 18 + size,
+                    start + 3,
+                    (152, 49, 40) if i == 0 else (109, 77, 36),
+                )
+        for mid in (h // 3, h - h // 4):
+            draw.ellipse((col + 34, mid - 6, col + 46, mid + 6), fill=(156, 47, 42))
+    # Fine key lines stop at the rails. Keep the centre uninterrupted.
+    brass = (128, 86, 42)
+    draw.rectangle((83, 13, w - 84, h - 14), outline=brass, width=2)
+    for corner_x in (84, w - 85):
+        for corner_y in (14, h - 15):
+            _draw_corner(
+                draw,
+                corner_x,
+                corner_y,
+                31,
+                (176, 121, 55),
+                flip_x=corner_x > w // 2,
+                flip_y=corner_y > h // 2,
+            )
+    for mid in (23, h - 24):
+        draw.line((w // 2 - 67, mid, w // 2 + 67, mid), fill=(141, 38, 34), width=3)
+    # Retain the two original maker's marks on the left rail only.
+    for text, size, cy in [
+        ("AdamCage cyberpunk2077-ai-tarot", 21, 370),
+        ("github.com/AdamCage/cyberpunk-ai-tarot", 20, 1100),
+    ]:
+        _text_rotated_alpha(
+            face, text, _load_font(size), 40, cy, (127, 91, 46), alpha_mul=0.76
+        )
+    return face
+
 
 def main():
     if not INPUT_PATH.exists():

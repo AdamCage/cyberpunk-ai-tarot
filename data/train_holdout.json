@@ -1,0 +1,33 @@
+{
+  "description": "Five official stems held out of any future training split. This file does not start training.",
+  "count": 5,
+  "minimum_from_update_2_5": 2,
+  "from_update_2_5": 3,
+  "holdout": [
+    {
+      "stem": "TarotCard_01_TheFool",
+      "group": "base-game",
+      "reason": "The opening major is the deck's best-known full-figure mural. Holding it out checks that a future style fit learned the print technique from the other majors instead of memorizing this composition."
+    },
+    {
+      "stem": "Tarot_23_KingOfCups_CP2077PL",
+      "group": "phantom-liberty",
+      "reason": "The only Phantom Liberty cups court card. It is the pre-2.5 minor official in the holdout, so cups royalty can be checked against a mural the trainer never fits while the other three kings remain trainable."
+    },
+    {
+      "stem": "Tarot_29_QueenOfCups_CP207725",
+      "group": "update-2.5",
+      "reason": "Update 2.5 queen of cups: a new-patch mural, same suit as the held-out king and a different court rank. The eval set then includes patch 2.5 art, not only the original 26."
+    },
+    {
+      "stem": "Tarot_31_KnightOfSwords_CP207725",
+      "group": "update-2.5",
+      "reason": "Update 2.5 knight of swords: the second new-patch stem, a different suit, and the charging court rank. It checks blade silhouette and pose on a mural that stays out of the train split."
+    },
+    {
+      "stem": "Tarot_38_PageOfPentacles_CP207725",
+      "group": "update-2.5",
+      "reason": "Update 2.5 page of pentacles: the third new-patch stem, a third suit, and the page rank. The three Tarot_27–38 holdouts cover queen, knight, and page across cups, swords, and pentacles. Wands court stays fully available for training."
+    }
+  ]
+}

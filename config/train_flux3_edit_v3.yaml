@@ -1,0 +1,90 @@
+# FLUX 3 Klein Base edit LoRA. Classic card is the control, official mural is the target.
+# Dataset, rank, learning rate, base model, and sample prompts stay in this experiment file.
+# Step counts, save intervals, and the resume step are in config/train_flux3_stops.yaml.
+job: extension
+config:
+  name: cp2077_tarot_flux3_edit_v3_review
+  process:
+    - type: diffusion_trainer
+      training_folder: "output/flux3_edit_v3"
+      device: cuda:0
+      trigger_word: "LoraTrigger"
+      network:
+        type: lora
+        linear: 32
+        linear_alpha: 32
+      save:
+        dtype: bf16
+        push_to_hub: false
+      datasets:
+        - folder_path: "data/train_edit_v3/target"
+          control_path: "data/train_edit_v3/control"
+          caption_ext: txt
+          resolution: [768]
+          buckets: true
+          cache_latents_to_disk: true
+          cache_text_embeddings: true
+          shuffle_tokens: false
+          flip_x: false
+          flip_y: false
+          caption_dropout_rate: 0
+      train:
+        batch_size: 1
+        gradient_accumulation_steps: 1
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: flowmatch
+        optimizer: adamw8bit
+        lr: 1.0e-4
+        lr_scheduler: constant
+        dtype: bf16
+        timestep_type: shift
+        cache_text_embeddings: true
+        skip_first_sample: true
+        ema_config:
+          use_ema: false
+      model:
+        name_or_path: "black-forest-labs/flux-3-image-klein-base"
+        arch: flux3
+        quantize: true
+        qtype: convrot8
+        quantize_te: true
+        qtype_te: convrot8
+        low_vram: false
+        layer_offloading: false
+      sample:
+        sampler: flowmatch
+        width: 512
+        height: 1024
+        seed: 42
+        walk_seed: false
+        guidance_scale: 4
+        sample_steps: 20
+        neg: ""
+        format: png
+        samples:
+          # Training pair. Same Magician prompt and ctrl_img as the step 100-4000 series.
+          - prompt: "LoraTrigger, cyberpunk tarot card, a repair technician stands behind a workbench, raising one hand toward the ceiling and pointing the other toward the ground, with a cup, a sword, a wand and a five-pointed coin on the bench, matte gouache and flat graphic shapes"
+            ctrl_img: "data/train_edit_v3/control/TarotCard_02_TheMagician.png"
+          # Held out of training. Same Fool prompt and classic ctrl_img as the step 100-4000 series.
+          - prompt: "LoraTrigger, cyberpunk tarot card, a traveler with a small pack on a staff steps toward the edge of a rooftop maintenance platform, a small dog at their boots and city towers in the distance, matte gouache and flat graphic shapes"
+            ctrl_img: "data/classic/RWS Tarot 1910 - 00 The Fool.png"
+          # Training pair, not the Magician. The Tower is one of the trained majors. ctrl_img is that pair's training control, a byte copy of the classic Tower scan.
+          - prompt: "LoraTrigger, cyberpunk tarot card, lightning shears the antenna crown off a high city tower, flames in the windows and two figures falling toward the street, matte gouache and flat graphic shapes"
+            ctrl_img: "data/train_edit_v3/control/TarotCard_17_TheTower.png"
+          # Training pair, not the Magician. Queen of Wands is a trained wands court card. ctrl_img is that pair's training control, a byte copy of the classic Queen of Wands scan.
+          - prompt: "LoraTrigger, cyberpunk tarot card, a queen sits facing forward on a lion throne above the street, a wand in one hand and a sunflower in the other, a black cat at her boots, matte gouache and flat graphic shapes"
+            ctrl_img: "data/train_edit_v3/control/Tarot_28_QueenOfWands_CP207725.png"
+          # Not in training. Numeric wands have no training pair, and every wands court card was trained. Classic Ace of Wands scan of this position.
+          - prompt: "LoraTrigger, cyberpunk tarot card, a hand comes out of a cloud holding one sprouting wand over a canal and a distant tower, matte gouache and flat graphic shapes"
+            ctrl_img: "data/classic/RWS Tarot 1910 - Wands 01 (Ace).png"
+          # Held out of training, and not the Fool. Knight of Swords stayed out of the 33 training pairs. Classic Knight of Swords scan of this position.
+          - prompt: "LoraTrigger, cyberpunk tarot card, an armored knight gallops along an elevated road with one sword raised, birds and driven clouds behind the horse, matte gouache and flat graphic shapes"
+            ctrl_img: "data/classic/RWS Tarot 1910 - Swords 12 (Knight).png"
+          # Held out of training, and not the Fool. Queen of Cups stayed out of the 33 training pairs. Classic Queen of Cups scan of this position.
+          - prompt: "LoraTrigger, cyberpunk tarot card, a queen sits at the edge of a flooded plaza on a carved throne and looks down into a lidded cup held in both hands, matte gouache and flat graphic shapes"
+            ctrl_img: "data/classic/RWS Tarot 1910 - Cups 13 (Queen).png"
+          # Held out of training, and not the Fool. No major besides the Fool is outside the training split, and the Fool is already sample 2. Page of Pentacles is the remaining held-out court card, so this slot stays off the training set. Classic Page of Pentacles scan of this position.
+          - prompt: "LoraTrigger, cyberpunk tarot card, a youth stands in a green rooftop garden and studies one pentacle held in both hands, trees behind them, matte gouache and flat graphic shapes"
+            ctrl_img: "data/classic/RWS Tarot 1910 - Pentacles 11 (Page).png"

@@ -1,0 +1,22 @@
+{
+  "card_id": "cups_07",
+  "revision": 1,
+  "stage": "e2",
+  "scene": "Seven industrial cups hover in a loose arc over a dark alley mural, one larger than the rest.",
+  "objects": [
+    {
+      "name": "cup",
+      "count": 7,
+      "placement": "loose arc in the upper half, one larger cup at the center, six smaller cups around it"
+    }
+  ],
+  "palette": "bruised magenta, oxidized teal, heavy black, one dull gold accent",
+  "references": [
+    "TarotCard_01_TheFool",
+    "TarotCard_16_TheDevil",
+    "Tarot_23_KingOfCups_CP2077PL"
+  ],
+  "negatives": "photorealism, readable letters, extra limbs, glossy plastic, beauty render, eighth cup",
+  "full_caption": "Cyberpunk tarot card illustration of the Seven of Cups, full-bleed portrait mural in matte ink and gouache, thick black outlines, flat posterized shapes, worn screenprint grain. Exactly seven cups, each a distinct industrial vessel, arranged as a loose arc across the upper half of the card with one cup larger at the center and six smaller cups around it. No eighth cup. The palette is bruised magenta, oxidized teal, and heavy black, with a single dull gold accent on the center cup. Style and print technique only come from <ref_image_0>, <ref_image_1>, and <ref_image_2>. Paint the new scene; do not copy the figures, symbols, or layouts of those references. No readable text, no frame, no photorealistic skin, no glossy 3D render.",
+  "_note": "Dry-run fixture for generate_cards_flux3.py. Not an approved production brief."
+}

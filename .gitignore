@@ -30,3 +30,12 @@ Thumbs.db
 
 # Сгенерированные данные
 data/generated/
+
+# Архив релиза и локальные наборы для FLUX 3
+/deck-78.zip
+data/classic/
+data/inbox/
+data/train_v2/
+data/train_edit_v3/
+_latent_cache/
+_text_embed_cache/

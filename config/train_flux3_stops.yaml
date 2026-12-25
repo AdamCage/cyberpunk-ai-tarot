@@ -1,0 +1,33 @@
+# Stop plans for the edit LoRA experiment in config/train_flux3_edit_v3.yaml.
+# A resume reads one sealed step. It does not select a checkpoint by creation time.
+# isolated_run is a new training directory so later saves cannot hide the source step.
+plans:
+  review:
+    steps: 100
+    save_every: 100
+    sample_every: 100
+    max_step_saves_to_keep: 6
+    resume_step: null
+    isolated_run: null
+  continue-approved:
+    steps: 600
+    save_every: 100
+    sample_every: 100
+    max_step_saves_to_keep: 6
+    resume_step: 100
+    isolated_run: null
+  continue-4000:
+    steps: 4000
+    save_every: 200
+    sample_every: 200
+    max_step_saves_to_keep: 20
+    resume_step: 1400
+    isolated_run: cp2077_tarot_flux3_edit_v3_review_from1400
+  continue-10000:
+    steps: 10000
+    save_every: 500
+    sample_every: 500
+    # The isolated directory starts with one checkpoint. 4500 through 9500 add 11 numbered saves.
+    max_step_saves_to_keep: 12
+    resume_step: 4000
+    isolated_run: cp2077_tarot_flux3_edit_v3_review_from4000

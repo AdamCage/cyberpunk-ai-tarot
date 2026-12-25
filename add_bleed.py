@@ -20,6 +20,7 @@ data/generated/to_print/.
 
 import argparse
 import io
+import math
 import sys
 from pathlib import Path
 
@@ -67,6 +68,10 @@ def add_bleed(
 
     Возвращает (новое_изображение, bleed_px_x, bleed_px_y).
     """
+    if not all(math.isfinite(v) for v in (bleed_mm, card_w_mm, card_h_mm)):
+        raise ValueError("Размеры печати должны быть конечными числами")
+    if bleed_mm < 0 or min(card_w_mm, card_h_mm) <= 0:
+        raise ValueError("Размеры карты должны быть положительными, вылет не может быть отрицательным")
     img = img.convert("RGB")
     w, h = img.size
 
@@ -80,6 +85,20 @@ def add_bleed(
     canvas.paste(img, (bx, by))
 
     return canvas, bx, by
+
+
+def press_canvas(img: Image.Image, *, pixels_per_mm: int = 18) -> Image.Image:
+    """Mount a full, already framed card at 1:1, then extend the black stock out to bleed."""
+    if not isinstance(pixels_per_mm, int) or pixels_per_mm <= 0:
+        raise ValueError("pixels_per_mm must be a positive integer")
+    size = tuple(round(v * pixels_per_mm) for v in (CARD_W_MM, CARD_H_MM))
+    dx, dy = size[0] - img.width, size[1] - img.height
+    if min(dx, dy) < 0:
+        raise ValueError(f"{img.size} exceeds trim area {size}, refusing to clip")
+    trim = Image.new("RGB", size, "black")
+    trim.paste(img.convert("RGB"), (dx // 2, dy // 2))
+    image, _, _ = add_bleed(trim, BLEED_MM, CARD_W_MM, CARD_H_MM, (0, 0, 0))
+    return image
 
 
 def main() -> None:
@@ -142,7 +161,7 @@ def main() -> None:
           f"fill=rgb{args.fill}")
     print(f"  {args.input_dir}  ->  {args.output_dir}\n")
 
-    ok = skipped = 0
+    ok = skipped = errors = 0
 
     for src in sources:
         dst = args.output_dir / src.name
@@ -174,13 +193,13 @@ def main() -> None:
 
         except Exception as e:
             print(f"  [ERR] {src.name}: {e}", file=sys.stderr)
-            skipped += 1
+            errors += 1
 
     print()
     if args.dry_run:
         print(f"Dry-run: {ok} файлов готовы к обработке.")
     else:
-        print(f"Готово: {ok} обработано, {skipped} пропущено.")
+        print(f"Готово: {ok} обработано, {skipped} пропущено, {errors} ошибок.")
         if ok:
             sample = next((args.output_dir / s.name for s in sources
                            if (args.output_dir / s.name).exists()), None)
@@ -189,6 +208,8 @@ def main() -> None:
                 print(f"Размер с bleed: {w}x{h} px  "
                       f"~= {args.card_w_mm + 2*args.bleed_mm:.0f}x"
                       f"{args.card_h_mm + 2*args.bleed_mm:.0f} мм")
+    if errors:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

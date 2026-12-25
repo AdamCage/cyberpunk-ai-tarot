@@ -1,0 +1,78 @@
+{"position":1,"card_id":"TarotCard_01_TheFool","arcana":"major","suit":"","rank":0,"title_en":"The Fool","title_ru":"Шут","official":true,"asset":"present","source":"cp2077"}
+{"position":2,"card_id":"TarotCard_02_TheMagician","arcana":"major","suit":"","rank":1,"title_en":"The Magician","title_ru":"Маг","official":true,"asset":"present","source":"cp2077"}
+{"position":3,"card_id":"TarotCard_03_TheHighPriestess","arcana":"major","suit":"","rank":2,"title_en":"The High Priestess","title_ru":"Верховная Жрица","official":true,"asset":"present","source":"cp2077"}
+{"position":4,"card_id":"TarotCard_04_TheEmpress","arcana":"major","suit":"","rank":3,"title_en":"The Empress","title_ru":"Императрица","official":true,"asset":"present","source":"cp2077"}
+{"position":5,"card_id":"TarotCard_05_TheEmperor","arcana":"major","suit":"","rank":4,"title_en":"The Emperor","title_ru":"Император","official":true,"asset":"present","source":"cp2077"}
+{"position":6,"card_id":"TarotCard_06_TheHierophant","arcana":"major","suit":"","rank":5,"title_en":"The Hierophant","title_ru":"Иерофант","official":true,"asset":"present","source":"cp2077"}
+{"position":7,"card_id":"TarotCard_07_TheLovers","arcana":"major","suit":"","rank":6,"title_en":"The Lovers","title_ru":"Влюблённые","official":true,"asset":"present","source":"cp2077"}
+{"position":8,"card_id":"TarotCard_08_TheChariot","arcana":"major","suit":"","rank":7,"title_en":"The Chariot","title_ru":"Колесница","official":true,"asset":"present","source":"cp2077"}
+{"position":9,"card_id":"TarotCard_09_Strength","arcana":"major","suit":"","rank":8,"title_en":"Strength","title_ru":"Сила","official":true,"asset":"present","source":"cp2077"}
+{"position":10,"card_id":"TarotCard_10_TheHermit","arcana":"major","suit":"","rank":9,"title_en":"The Hermit","title_ru":"Отшельник","official":true,"asset":"present","source":"cp2077"}
+{"position":11,"card_id":"TarotCard_11_WheelOfFortune","arcana":"major","suit":"","rank":10,"title_en":"Wheel of Fortune","title_ru":"Колесо Фортуны","official":true,"asset":"present","source":"cp2077"}
+{"position":12,"card_id":"TarotCard_12_Justice","arcana":"major","suit":"","rank":11,"title_en":"Justice","title_ru":"Правосудие","official":true,"asset":"present","source":"cp2077"}
+{"position":13,"card_id":"TarotCard_13_TheHangedMan","arcana":"major","suit":"","rank":12,"title_en":"The Hanged Man","title_ru":"Повешенный","official":true,"asset":"present","source":"cp2077"}
+{"position":14,"card_id":"TarotCard_14_Death","arcana":"major","suit":"","rank":13,"title_en":"Death","title_ru":"Смерть","official":true,"asset":"present","source":"cp2077"}
+{"position":15,"card_id":"TarotCard_15_Temperance","arcana":"major","suit":"","rank":14,"title_en":"Temperance","title_ru":"Умеренность","official":true,"asset":"present","source":"cp2077"}
+{"position":16,"card_id":"TarotCard_16_TheDevil","arcana":"major","suit":"","rank":15,"title_en":"The Devil","title_ru":"Дьявол","official":true,"asset":"present","source":"cp2077"}
+{"position":17,"card_id":"TarotCard_17_TheTower","arcana":"major","suit":"","rank":16,"title_en":"The Tower","title_ru":"Башня","official":true,"asset":"present","source":"cp2077"}
+{"position":18,"card_id":"TarotCard_18_TheStar","arcana":"major","suit":"","rank":17,"title_en":"The Star","title_ru":"Звезда","official":true,"asset":"present","source":"cp2077"}
+{"position":19,"card_id":"TarotCard_19_TheMoon","arcana":"major","suit":"","rank":18,"title_en":"The Moon","title_ru":"Луна","official":true,"asset":"present","source":"cp2077"}
+{"position":20,"card_id":"TarotCard_20_TheSun","arcana":"major","suit":"","rank":19,"title_en":"The Sun","title_ru":"Солнце","official":true,"asset":"present","source":"cp2077"}
+{"position":21,"card_id":"TarotCard_21_Judgement","arcana":"major","suit":"","rank":20,"title_en":"Judgement","title_ru":"Суд","official":true,"asset":"present","source":"cp2077"}
+{"position":22,"card_id":"TarotCard_22_TheWorld","arcana":"major","suit":"","rank":21,"title_en":"The World","title_ru":"Мир","official":true,"asset":"present","source":"cp2077"}
+{"position":23,"card_id":"cups_01","arcana":"minor","suit":"cups","rank":1,"title_en":"Ace of Cups","title_ru":"Туз Кубков","official":false,"asset":"generate","source":"to-generate"}
+{"position":24,"card_id":"cups_02","arcana":"minor","suit":"cups","rank":2,"title_en":"Two of Cups","title_ru":"Двойка Кубков","official":false,"asset":"generate","source":"to-generate"}
+{"position":25,"card_id":"cups_03","arcana":"minor","suit":"cups","rank":3,"title_en":"Three of Cups","title_ru":"Тройка Кубков","official":false,"asset":"generate","source":"to-generate"}
+{"position":26,"card_id":"cups_04","arcana":"minor","suit":"cups","rank":4,"title_en":"Four of Cups","title_ru":"Четвёрка Кубков","official":false,"asset":"generate","source":"to-generate"}
+{"position":27,"card_id":"cups_05","arcana":"minor","suit":"cups","rank":5,"title_en":"Five of Cups","title_ru":"Пятёрка Кубков","official":false,"asset":"generate","source":"to-generate"}
+{"position":28,"card_id":"cups_06","arcana":"minor","suit":"cups","rank":6,"title_en":"Six of Cups","title_ru":"Шестёрка Кубков","official":false,"asset":"generate","source":"to-generate"}
+{"position":29,"card_id":"cups_07","arcana":"minor","suit":"cups","rank":7,"title_en":"Seven of Cups","title_ru":"Семёрка Кубков","official":false,"asset":"generate","source":"to-generate"}
+{"position":30,"card_id":"cups_08","arcana":"minor","suit":"cups","rank":8,"title_en":"Eight of Cups","title_ru":"Восьмёрка Кубков","official":false,"asset":"generate","source":"to-generate"}
+{"position":31,"card_id":"cups_09","arcana":"minor","suit":"cups","rank":9,"title_en":"Nine of Cups","title_ru":"Девятка Кубков","official":false,"asset":"generate","source":"to-generate"}
+{"position":32,"card_id":"cups_10","arcana":"minor","suit":"cups","rank":10,"title_en":"Ten of Cups","title_ru":"Десятка Кубков","official":false,"asset":"generate","source":"to-generate"}
+{"position":33,"card_id":"Tarot_37_PageOfCups_CP207725","arcana":"minor","suit":"cups","rank":"page","title_en":"Page of Cups","title_ru":"Паж Кубков","official":true,"asset":"present","source":"cp2077-2.5","replaces":"cups_page"}
+{"position":34,"card_id":"Tarot_33_KnightOfCups_CP207725","arcana":"minor","suit":"cups","rank":"knight","title_en":"Knight of Cups","title_ru":"Рыцарь Кубков","official":true,"asset":"present","source":"cp2077-2.5","replaces":"cups_knight"}
+{"position":35,"card_id":"Tarot_29_QueenOfCups_CP207725","arcana":"minor","suit":"cups","rank":"queen","title_en":"Queen of Cups","title_ru":"Королева Кубков","official":true,"asset":"present","source":"cp2077-2.5","replaces":"cups_queen"}
+{"position":36,"card_id":"Tarot_23_KingOfCups_CP2077PL","arcana":"minor","suit":"cups","rank":14,"title_en":"King of Cups","title_ru":"Король Кубков","official":true,"asset":"present","source":"cp2077-pl"}
+{"position":37,"card_id":"swords_01","arcana":"minor","suit":"swords","rank":1,"title_en":"Ace of Swords","title_ru":"Туз Мечей","official":false,"asset":"generate","source":"to-generate"}
+{"position":38,"card_id":"swords_02","arcana":"minor","suit":"swords","rank":2,"title_en":"Two of Swords","title_ru":"Двойка Мечей","official":false,"asset":"generate","source":"to-generate"}
+{"position":39,"card_id":"swords_03","arcana":"minor","suit":"swords","rank":3,"title_en":"Three of Swords","title_ru":"Тройка Мечей","official":false,"asset":"generate","source":"to-generate"}
+{"position":40,"card_id":"swords_04","arcana":"minor","suit":"swords","rank":4,"title_en":"Four of Swords","title_ru":"Четвёрка Мечей","official":false,"asset":"generate","source":"to-generate"}
+{"position":41,"card_id":"swords_05","arcana":"minor","suit":"swords","rank":5,"title_en":"Five of Swords","title_ru":"Пятёрка Мечей","official":false,"asset":"generate","source":"to-generate"}
+{"position":42,"card_id":"swords_06","arcana":"minor","suit":"swords","rank":6,"title_en":"Six of Swords","title_ru":"Шестёрка Мечей","official":false,"asset":"generate","source":"to-generate"}
+{"position":43,"card_id":"swords_07","arcana":"minor","suit":"swords","rank":7,"title_en":"Seven of Swords","title_ru":"Семёрка Мечей","official":false,"asset":"generate","source":"to-generate"}
+{"position":44,"card_id":"swords_08","arcana":"minor","suit":"swords","rank":8,"title_en":"Eight of Swords","title_ru":"Восьмёрка Мечей","official":false,"asset":"generate","source":"to-generate"}
+{"position":45,"card_id":"swords_09","arcana":"minor","suit":"swords","rank":9,"title_en":"Nine of Swords","title_ru":"Девятка Мечей","official":false,"asset":"generate","source":"to-generate"}
+{"position":46,"card_id":"swords_10","arcana":"minor","suit":"swords","rank":10,"title_en":"Ten of Swords","title_ru":"Десятка Мечей","official":false,"asset":"generate","source":"to-generate"}
+{"position":47,"card_id":"Tarot_35_PageOfSwords_CP207725","arcana":"minor","suit":"swords","rank":"page","title_en":"Page of Swords","title_ru":"Паж Мечей","official":true,"asset":"present","source":"cp2077-2.5","replaces":"swords_page"}
+{"position":48,"card_id":"Tarot_31_KnightOfSwords_CP207725","arcana":"minor","suit":"swords","rank":"knight","title_en":"Knight of Swords","title_ru":"Рыцарь Мечей","official":true,"asset":"present","source":"cp2077-2.5","replaces":"swords_knight"}
+{"position":49,"card_id":"Tarot_27_QueenOfSwords_CP207725","arcana":"minor","suit":"swords","rank":"queen","title_en":"Queen of Swords","title_ru":"Королева Мечей","official":true,"asset":"present","source":"cp2077-2.5","replaces":"swords_queen"}
+{"position":50,"card_id":"Tarot_25_KingOfSwords_CP2077PL","arcana":"minor","suit":"swords","rank":14,"title_en":"King of Swords","title_ru":"Король Мечей","official":true,"asset":"present","source":"cp2077-pl"}
+{"position":51,"card_id":"wands_01","arcana":"minor","suit":"wands","rank":1,"title_en":"Ace of Wands","title_ru":"Туз Жезлов","official":false,"asset":"generate","source":"to-generate"}
+{"position":52,"card_id":"wands_02","arcana":"minor","suit":"wands","rank":2,"title_en":"Two of Wands","title_ru":"Двойка Жезлов","official":false,"asset":"generate","source":"to-generate"}
+{"position":53,"card_id":"wands_03","arcana":"minor","suit":"wands","rank":3,"title_en":"Three of Wands","title_ru":"Тройка Жезлов","official":false,"asset":"generate","source":"to-generate"}
+{"position":54,"card_id":"wands_04","arcana":"minor","suit":"wands","rank":4,"title_en":"Four of Wands","title_ru":"Четвёрка Жезлов","official":false,"asset":"generate","source":"to-generate"}
+{"position":55,"card_id":"wands_05","arcana":"minor","suit":"wands","rank":5,"title_en":"Five of Wands","title_ru":"Пятёрка Жезлов","official":false,"asset":"generate","source":"to-generate"}
+{"position":56,"card_id":"wands_06","arcana":"minor","suit":"wands","rank":6,"title_en":"Six of Wands","title_ru":"Шестёрка Жезлов","official":false,"asset":"generate","source":"to-generate"}
+{"position":57,"card_id":"wands_07","arcana":"minor","suit":"wands","rank":7,"title_en":"Seven of Wands","title_ru":"Семёрка Жезлов","official":false,"asset":"generate","source":"to-generate"}
+{"position":58,"card_id":"wands_08","arcana":"minor","suit":"wands","rank":8,"title_en":"Eight of Wands","title_ru":"Восьмёрка Жезлов","official":false,"asset":"generate","source":"to-generate"}
+{"position":59,"card_id":"wands_09","arcana":"minor","suit":"wands","rank":9,"title_en":"Nine of Wands","title_ru":"Девятка Жезлов","official":false,"asset":"generate","source":"to-generate"}
+{"position":60,"card_id":"wands_10","arcana":"minor","suit":"wands","rank":10,"title_en":"Ten of Wands","title_ru":"Десятка Жезлов","official":false,"asset":"generate","source":"to-generate"}
+{"position":61,"card_id":"Tarot_36_PageOfWands_CP207725","arcana":"minor","suit":"wands","rank":"page","title_en":"Page of Wands","title_ru":"Паж Жезлов","official":true,"asset":"present","source":"cp2077-2.5","replaces":"wands_page"}
+{"position":62,"card_id":"Tarot_32_KnightOfWands_CP207725","arcana":"minor","suit":"wands","rank":"knight","title_en":"Knight of Wands","title_ru":"Рыцарь Жезлов","official":true,"asset":"present","source":"cp2077-2.5","replaces":"wands_knight"}
+{"position":63,"card_id":"Tarot_28_QueenOfWands_CP207725","arcana":"minor","suit":"wands","rank":"queen","title_en":"Queen of Wands","title_ru":"Королева Жезлов","official":true,"asset":"present","source":"cp2077-2.5","replaces":"wands_queen"}
+{"position":64,"card_id":"Tarot_26_KingOfWands_CP2077PL","arcana":"minor","suit":"wands","rank":14,"title_en":"King of Wands","title_ru":"Король Жезлов","official":true,"asset":"present","source":"cp2077-pl"}
+{"position":65,"card_id":"pentacles_01","arcana":"minor","suit":"pentacles","rank":1,"title_en":"Ace of Pentacles","title_ru":"Туз Пентаклей","official":false,"asset":"generate","source":"to-generate"}
+{"position":66,"card_id":"pentacles_02","arcana":"minor","suit":"pentacles","rank":2,"title_en":"Two of Pentacles","title_ru":"Двойка Пентаклей","official":false,"asset":"generate","source":"to-generate"}
+{"position":67,"card_id":"pentacles_03","arcana":"minor","suit":"pentacles","rank":3,"title_en":"Three of Pentacles","title_ru":"Тройка Пентаклей","official":false,"asset":"generate","source":"to-generate"}
+{"position":68,"card_id":"pentacles_04","arcana":"minor","suit":"pentacles","rank":4,"title_en":"Four of Pentacles","title_ru":"Четвёрка Пентаклей","official":false,"asset":"generate","source":"to-generate"}
+{"position":69,"card_id":"pentacles_05","arcana":"minor","suit":"pentacles","rank":5,"title_en":"Five of Pentacles","title_ru":"Пятёрка Пентаклей","official":false,"asset":"generate","source":"to-generate"}
+{"position":70,"card_id":"pentacles_06","arcana":"minor","suit":"pentacles","rank":6,"title_en":"Six of Pentacles","title_ru":"Шестёрка Пентаклей","official":false,"asset":"generate","source":"to-generate"}
+{"position":71,"card_id":"pentacles_07","arcana":"minor","suit":"pentacles","rank":7,"title_en":"Seven of Pentacles","title_ru":"Семёрка Пентаклей","official":false,"asset":"generate","source":"to-generate"}
+{"position":72,"card_id":"pentacles_08","arcana":"minor","suit":"pentacles","rank":8,"title_en":"Eight of Pentacles","title_ru":"Восьмёрка Пентаклей","official":false,"asset":"generate","source":"to-generate"}
+{"position":73,"card_id":"pentacles_09","arcana":"minor","suit":"pentacles","rank":9,"title_en":"Nine of Pentacles","title_ru":"Девятка Пентаклей","official":false,"asset":"generate","source":"to-generate"}
+{"position":74,"card_id":"pentacles_10","arcana":"minor","suit":"pentacles","rank":10,"title_en":"Ten of Pentacles","title_ru":"Десятка Пентаклей","official":false,"asset":"generate","source":"to-generate"}
+{"position":75,"card_id":"Tarot_38_PageOfPentacles_CP207725","arcana":"minor","suit":"pentacles","rank":"page","title_en":"Page of Pentacles","title_ru":"Паж Пентаклей","official":true,"asset":"present","source":"cp2077-2.5","replaces":"pentacles_page"}
+{"position":76,"card_id":"Tarot_34_KnightOfPentacles_CP207725","arcana":"minor","suit":"pentacles","rank":"knight","title_en":"Knight of Pentacles","title_ru":"Рыцарь Пентаклей","official":true,"asset":"present","source":"cp2077-2.5","replaces":"pentacles_knight"}
+{"position":77,"card_id":"Tarot_30_QueenOfPentacles_CP207725","arcana":"minor","suit":"pentacles","rank":"queen","title_en":"Queen of Pentacles","title_ru":"Королева Пентаклей","official":true,"asset":"present","source":"cp2077-2.5","replaces":"pentacles_queen"}
+{"position":78,"card_id":"Tarot_24_KingOfPentacles_CP2077PL","arcana":"minor","suit":"pentacles","rank":14,"title_en":"King of Pentacles","title_ru":"Король Пентаклей","official":true,"asset":"present","source":"cp2077-pl"}

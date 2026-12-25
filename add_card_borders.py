@@ -41,6 +41,7 @@ ORIGINALS_DIR= PROJECT_ROOT / "data/originals"
 OUTPUT_DIR   = PROJECT_ROOT / "data/generated/final"
 MISSING_META = PROJECT_ROOT / "data/missing/meta.jsonl"
 ORIGINALS_META = PROJECT_ROOT / "data/originals/meta.jsonl"
+DECK_JSONL   = PROJECT_ROOT / "data/deck.jsonl"
 FONT_PATH    = PROJECT_ROOT / "data/RussoOne-Regular.ttf"
 
 # ─── Цвета по масти ────────────────────────────────────────────────────────────
@@ -453,7 +454,8 @@ def collect_sources(
 
 # ─── Коллаж всех карт ─────────────────────────────────────────────────────────
 
-# Порядок групп и карт для коллажа
+# Запасной порядок коллажа, если data/deck.jsonl ещё нет.
+# При наличии манифеста и коллаж, и запись в final/ следуют ему.
 _SUIT_ORDER = ["major", "cups", "swords", "wands", "pentacles"]
 
 _RANK_ORDER = [
@@ -483,37 +485,101 @@ def _suit_rank_key(card_id: str) -> tuple[int, int]:
     return 0, 0
 
 
+def _load_deck_stems() -> list[str] | None:
+    """Порядок колоды из data/deck.jsonl.
+
+    None — файла нет, он пуст или не разбирается. Тогда остаётся жёсткий порядок.
+    """
+    path = DECK_JSONL
+    if not path.exists():
+        return None
+    stems: list[str] = []
+    try:
+        text = path.read_text(encoding="utf-8-sig")
+    except OSError as exc:
+        print(f"[!] Не удалось прочитать {path.name}: {exc}; запасной порядок.", file=sys.stderr)
+        return None
+    for lineno, line in enumerate(text.splitlines(), 1):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError as exc:
+            print(f"[!] {path.name}:{lineno}: {exc}; запасной порядок.", file=sys.stderr)
+            return None
+        if not isinstance(entry, dict):
+            print(f"[!] {path.name}:{lineno}: ожидался объект; запасной порядок.", file=sys.stderr)
+            return None
+        raw = entry.get("card_id") or entry.get("stem") or ""
+        if not isinstance(raw, str) or not raw.strip():
+            continue
+        stems.append(Path(raw.strip()).stem)
+    if not stems:
+        print(f"[!] {path.name} пуст; запасной порядок.", file=sys.stderr)
+        return None
+    return stems
+
+
+def _legacy_stems(all_files: dict[str, Path]) -> list[str]:
+    """Прежний порядок: мажоры по _MAJOR_STEMS, остальные по _suit_rank_key."""
+    ordered: list[str] = []
+    major = set(_MAJOR_STEMS)
+    for stem in _MAJOR_STEMS:
+        if stem in all_files:
+            ordered.append(stem)
+    minor_stems = [stem for stem in all_files if stem not in major]
+    minor_stems.sort(key=_suit_rank_key)
+    ordered.extend(minor_stems)
+    return ordered
+
+
+def _order_sources(sources: list[tuple[Path, str]]) -> list[tuple[Path, str]]:
+    """Порядок записи в final/. Без deck.jsonl остаётся порядок collect_sources."""
+    deck = _load_deck_stems()
+    if not deck:
+        return sources
+    rank = {stem: index for index, stem in enumerate(deck)}
+    return sorted(
+        sources,
+        key=lambda item: (0, rank[item[1]]) if item[1] in rank else (1, 0),
+    )
+
+
 def _collect_final_cards(
     final_dir: Path,
     meta: dict[str, dict],
 ) -> list[tuple[Path, str, str]]:
     """
-    Собирает все финальные PNG из final_dir.
-    Возвращает [(path, card_id, title_ru), ...] в порядке: major → cups → swords → wands → pentacles.
-    Внутри каждой группы: major по _MAJOR_STEMS, minor по _RANK_ORDER.
+    Собирает финальные PNG.
+    Если есть data/deck.jsonl — этот порядок, затем файлы вне манифеста
+    в прежнем жёстком порядке. Если файла нет — только жёсткий порядок:
+    major по _MAJOR_STEMS, minor по _RANK_ORDER.
     """
     if not final_dir.exists():
         return []
 
     all_files: dict[str, Path] = {p.stem: p for p in final_dir.glob("*.png")}
+    deck = _load_deck_stems()
+    if deck is None:
+        stems = _legacy_stems(all_files)
+    else:
+        stems = []
+        seen: set[str] = set()
+        for stem in deck:
+            if stem in all_files and stem not in seen:
+                stems.append(stem)
+                seen.add(stem)
+        for stem in _legacy_stems(all_files):
+            if stem not in seen:
+                stems.append(stem)
+                seen.add(stem)
 
     result: list[tuple[Path, str, str]] = []
-
-    # Старшие арканы — в порядке _MAJOR_STEMS
-    for stem in _MAJOR_STEMS:
-        if stem in all_files:
-            entry = meta.get(stem)
-            title_ru, _ = resolve_card_info(stem, entry)
-            result.append((all_files[stem], stem, title_ru))
-
-    # Младшие арканы — по масти и рангу
-    minor_stems = [s for s in all_files if s not in set(_MAJOR_STEMS)]
-    minor_stems.sort(key=_suit_rank_key)
-    for stem in minor_stems:
+    for stem in stems:
         entry = meta.get(stem)
         title_ru, _ = resolve_card_info(stem, entry)
         result.append((all_files[stem], stem, title_ru))
-
     return result
 
 
@@ -633,7 +699,7 @@ def main() -> None:
     meta = load_meta([MISSING_META, ORIGINALS_META])
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
-    sources = collect_sources(args.res_dir, args.originals_dir, args.cards)
+    sources = _order_sources(collect_sources(args.res_dir, args.originals_dir, args.cards))
     if not sources:
         print("[!] Нет файлов для обработки.", file=sys.stderr)
         sys.exit(1)
